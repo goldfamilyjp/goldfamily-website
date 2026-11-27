@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Family Co. Ltd | ゴールドファミリー有限会社 — ハラールレストラン＆食品（安城・豊田）</title>
+<meta name="description" content="Gold Family Co. Ltd（ゴールドファミリー有限会社）は愛知県安城・豊田のハラール企業。Madina Halal Restaurant & Foods と Madina Halal Super Shop を運営。100% Halal since 2012.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B4530; --green-2:#10603F; --green-deep:#062A1D;
+  --gold:#C9A227; --gold-2:#E7CE7C; --cream:#FAF7EF; --paper:#FFFFFF;
+  --ink:#182420; --muted:#5C6B62; --line:#E5E0D2;
+  --shadow:0 18px 40px rgba(6,42,29,.16);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP","Manrope",sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.en{font-family:"Manrope","Noto Sans JP",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:88px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-head .kicker{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-family:"Manrope",sans-serif}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:900;color:var(--green-deep);margin-top:10px;line-height:1.35}
+.sec-head h2 .sub{display:inline;margin-left:16px;font-family:"Manrope",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;vertical-align:middle}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:.98rem}
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(6,42,29,.12)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brand .bname{white-space:nowrap}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.brand .bname{line-height:1.25}
+.brand .bname strong{font-family:"Manrope",sans-serif;font-weight:800;font-size:1.02rem;color:var(--green-deep);letter-spacing:.04em;display:inline}
+.brand .bname span{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-left:8px}
+nav.main{display:flex;gap:24px}
+nav.main a{white-space:nowrap}
+nav.main a{font-weight:700;font-size:.92rem;color:var(--green-deep);text-align:center;line-height:1.3;padding:6px 2px;border-bottom:3px solid transparent;transition:.25s}
+nav.main a small{display:inline;margin-left:7px;font-family:"Manrope",sans-serif;font-size:.62rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+nav.main a:hover{border-color:var(--gold);color:var(--green-2)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:10px}
+.burger span{display:block;width:26px;height:3px;background:var(--green-deep);border-radius:2px;margin:5px 0;transition:.3s}
+.mobile-nav{display:none;background:#fff;border-bottom:1px solid var(--line);padding:10px 22px 18px}
+.mobile-nav a{display:block;padding:11px 4px;font-weight:700;color:var(--green-deep);border-bottom:1px solid #F0EBDD}
+.mobile-nav a small{font-family:"Manrope",sans-serif;font-size:.62rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-left:8px}
+body.nav-open .mobile-nav{display:block}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:17px 38px;font-weight:900;font-size:1.02rem;line-height:1.35;text-align:center;overflow:hidden;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after{left:120%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn .bsub{display:inline;margin-left:10px;font-family:"Manrope",sans-serif;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.btn-green{background:linear-gradient(180deg,#1B7A50 0%,#0E5A3A 55%,#0B4530 100%);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.22),0 14px 30px rgba(11,69,48,.42)}
+.btn-green:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.22),0 20px 38px rgba(11,69,48,.5)}
+.btn-gold{background:linear-gradient(180deg,#F0DA8E 0%,#D9B84A 55%,#B8912A 100%);color:#3A2C05;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,66,0,.28),0 14px 30px rgba(184,145,42,.45)}
+.btn-gold:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,66,0,.28),0 20px 38px rgba(184,145,42,.55)}
+.btn-outline{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:0 8px 20px rgba(11,69,48,.12)}
+.btn-outline:hover{background:var(--green);color:#fff}
+.btn-sm{padding:13px 28px;font-size:.95rem}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:150px 22px 90px;background:url("hero.jpg") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,20,.78) 0%,rgba(4,30,20,.62) 45%,rgba(4,30,20,.86) 100%)}
+.hero-in{position:relative;max-width:880px}
+.hero .eyebrow{display:inline-block;border:1.5px solid var(--gold-2);color:var(--gold-2);border-radius:999px;padding:7px 20px;font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:.3em;font-size:.74rem;text-transform:uppercase;background:rgba(6,42,29,.35)}
+.hero h1{font-family:"Manrope",sans-serif;font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;letter-spacing:.02em;line-height:1.12;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero .jp-name{font-size:clamp(1.25rem,3.4vw,2rem);font-weight:900;color:var(--gold-2);letter-spacing:.14em;margin-top:10px}
+.hero .tagline{margin:22px auto 0;max-width:640px;font-size:clamp(.95rem,2vw,1.08rem);color:#EDF3EE}
+.hero .tagline .en-line{display:inline;margin-left:10px;font-family:"Manrope",sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#C9D8CE}
+.hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.hero .scroll-hint{margin-top:54px;font-size:.72rem;letter-spacing:.3em;color:#B9CDBD;font-family:"Manrope",sans-serif;text-transform:uppercase}
+.trust{background:var(--green-deep);color:#fff}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:34px 22px;max-width:1180px;margin:0 auto;text-align:center}
+.trust .t b{display:block;font-family:"Manrope",sans-serif;font-size:1.55rem;font-weight:800;color:var(--gold-2)}
+.trust .t span{font-size:.82rem;color:#C9D8CE;font-weight:700;letter-spacing:.06em}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .photo{height:280px;overflow:hidden}
+.card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .photo img{transform:scale(1.05)}
+.card .body{padding:32px 32px 36px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .tag{align-self:flex-start;background:#F3EAD2;color:#7A5F10;font-weight:800;font-size:.72rem;letter-spacing:.18em;border-radius:999px;padding:5px 14px;font-family:"Manrope",sans-serif;text-transform:uppercase}
+.card h3{font-size:1.45rem;font-weight:900;color:var(--green-deep);line-height:1.4}
+.card h3 .sub{display:inline;margin-left:10px;font-family:"Manrope",sans-serif;font-size:.74rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.card ul li{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.8rem;font-weight:700;color:var(--green)}
+.card .btn{margin-top:10px}
+.about{background:#fff;border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.about h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;color:var(--green-deep);line-height:1.4}
+.about h2 .sub{display:inline;margin-left:14px;font-family:"Manrope",sans-serif;font-size:.88rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;vertical-align:middle}
+.about p{color:var(--muted);margin-top:18px;font-size:.97rem}
+.biz-list{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.biz-list div{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.88rem;color:var(--green-deep);line-height:1.45}
+.biz-list div small{display:inline;margin-left:8px;font-family:"Manrope",sans-serif;font-size:.64rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.about .photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about .photo img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:0 10px 26px rgba(6,42,29,.07)}
+.feature .ic{width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#1B7A50,#0B4530);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
+.feature h3{margin-top:18px;font-size:1.2rem;font-weight:900;color:var(--green-deep)}
+.feature h3 .sub{font-family:"Manrope",sans-serif;font-size:.72rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-left:8px}
+.feature p{color:var(--muted);margin-top:10px;font-size:.94rem}
+.gallery{background:#fff;border-block:1px solid var(--line)}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g-grid figure{border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(6,42,29,.12);aspect-ratio:4/3}
+.g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g-grid figure:hover img{transform:scale(1.07)}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.branch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
+.branch h3{font-size:1.35rem;font-weight:900;color:var(--green-deep)}
+.branch h3 .sub{font-family:"Manrope",sans-serif;font-size:.78rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-left:10px}
+.branch dl{margin-top:18px;display:grid;gap:12px;font-size:.96rem}
+.branch dt{font-weight:900;color:var(--green);font-size:.78rem;letter-spacing:.14em}
+.branch dd{margin-top:-8px;color:var(--ink)}
+.branch dd a.tel{font-family:"Manrope",sans-serif;font-weight:800;font-size:1.25rem;color:var(--green-deep);letter-spacing:.04em}
+.branch .btn{margin-top:22px;width:100%}
+.contact{background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);color:#fff;text-align:center}
+.contact h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900}
+.contact h2 .sub{display:inline;margin-left:14px;font-family:"Manrope",sans-serif;font-size:.88rem;letter-spacing:.22em;color:var(--gold-2);text-transform:uppercase;vertical-align:middle}
+.contact p{color:#C9D8CE;margin-top:14px}
+.contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn-white{background:linear-gradient(180deg,#FFFFFF,#EDEAE0);color:var(--green-deep);box-shadow:inset 0 2px 0 #fff,0 14px 30px rgba(0,0,0,.3)}
+footer{background:#04231A;color:#A9BFAE;padding:56px 0 34px}
+.foot-in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .brand .bname strong{color:#fff}
+footer .brand .bname span{color:#8FAE97}
+.foot-nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot-nav a{font-weight:700;font-size:.9rem;color:#D7E4D9}
+.foot-nav a:hover{color:var(--gold-2)}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:22px;text-align:center;font-size:.82rem;color:#8FAE97}
+.copyright b{color:#D7E4D9}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media (max-width:920px){
+  nav.main{display:none}
+  .brand .bname span{display:none}
+  .burger{display:block}
+  .cards,.about-grid,.features,.branch-grid{grid-template-columns:1fr}
+  .trust-in{grid-template-columns:repeat(2,1fr);gap:22px}
+  .g-grid{grid-template-columns:repeat(2,1fr)}
+  section{padding:64px 0}
+  .hero-btns .btn{width:100%;max-width:420px}
+  .card .photo{height:230px}
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <img src="logo.jpg" alt="Madina Halal logo">
+      <span class="bname"><strong>Gold Family Co. Ltd</strong><span>ゴールドファミリー有限会社</span></span>
+    </a>
+    <nav class="main">
+      <a href="#business">事業案内<small>Business</small></a>
+      <a href="#about">会社概要<small>About Us</small></a>
+      <a href="#gallery">ギャラリー<small>Gallery</small></a>
+      <a href="#access">アクセス<small>Access</small></a>
+      <a href="#contact">お問い合わせ<small>Contact</small></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="メニュー"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#business">事業案内<small>Business</small></a>
+    <a href="#about">会社概要<small>About Us</small></a>
+    <a href="#gallery">ギャラリー<small>Gallery</small></a>
+    <a href="#access">アクセス<small>Access</small></a>
+    <a href="#contact">お問い合わせ<small>Contact</small></a>
+  </div>
+</header>
+<div class="hero" id="top">
+  <div class="hero-in">
+    <span class="eyebrow">100% Halal — Since 2012</span>
+    <h1>Gold Family Co. Ltd</h1>
+    <div class="jp-name">ゴールドファミリー有限会社</div>
+    <p class="tagline">愛知県・安城と豊田で、ハラールレストランとハラール食品をお届けする会社です。
+      <span class="en-line">Halal restaurant &amp; foods company in Aichi — Anjo &amp; Toyota</span>
+    </p>
+    <div class="hero-btns">
+      <a class="btn btn-green" href="https://goldfamilyjp.github.io/madina-menu/"><span>レストラン注文<span class="bsub">Restaurant Online Order</span></span></a>
+      <a class="btn btn-gold" href="https://goldfamilyjp.github.io/madina-supershop/"><span>ハラール食品ショップ<span class="bsub">Halal Food Shop</span></span></a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+</div>
+<div class="trust">
+  <div class="trust-in">
+    <div class="t"><b>2012</b><span>創業 Since</span></div>
+    <div class="t"><b>2店舗</b><span>安城店・豊田店 Branches</span></div>
+    <div class="t"><b>100%</b><span>ハラール Halal</span></div>
+    <div class="t"><b>全国</b><span>配送 Delivery in Japan</span></div>
+  </div>
+</div>
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Our Business</div>
+      <h2>事業案内<span class="sub">Two ways to enjoy Madina</span></h2>
+      <p>レストランの味をご自宅でも。ご注文・お買い物は、ページ上部のボタンからどうぞ。</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="photo"><img src="restaurant.jpg" alt="Madina Halal Restaurant interior"></div>
+        <div class="body">
+          <span class="tag">Restaurant</span>
+          <h3>マディナ ハラール レストラン<span class="sub">Madina Restaurant Online Order</span></h3>
+          <p>出来たてのカレー、ビリヤニ、ケバブをオンラインで注文して、お店で受け取れます（安城店・豊田店）。金曜はジュムア特別バイキング（安城）、土曜はビュッフェデー（豊田）も開催しています。</p>
+          <ul><li>カレー Curry</li><li>ビリヤニ Biryani</li><li>ケバブ Kebab</li><li>バイキング Buffet</li></ul>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="photo"><img src="shop.jpg" alt="Madina Halal Super Shop shelves"></div>
+        <div class="body">
+          <span class="tag">Online Shop</span>
+          <h3>マディナ ハラール スーパーショップ<span class="sub">Madina Halal Super Shop</span></h3>
+          <p>ハラールのお肉、冷凍食品、スパイス、食材を全国へお届けします。毎日の食卓に、安心の100%ハラールを。</p>
+          <ul><li>ハラール肉 Halal Meat</li><li>冷凍食品 Frozen Food</li><li>スパイス Spices</li><li>食材 Groceries</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <h2>私たちの歴史<span class="sub">Our History — Since 2012</span></h2>
+        <p>We are doing Halal Business since 2012. 私たちは2012年からハラールビジネスを行い、愛知県の皆さまに安心してお召し上がりいただけるハラールの味をお届けしてきました。</p>
+        <div class="biz-list">
+          <div>マディナ・ハラール・レストラン（安城店）<small>Madina Halal Restaurant — Anjo</small></div>
+          <div>マディナ・ハラール・フーズ（安城店）<small>Madina Halal Foods — Anjo</small></div>
+          <div>マディナ・ハラール・レストラン（豊田店）<small>Madina Halal Restaurant — Toyota</small></div>
+          <div>マディナ・ハラール・フーズ（豊田店）<small>Madina Halal Foods — Toyota</small></div>
+          <div>マディナ・オンラインショップ<small>Madina Online Shop</small></div>
+          <div>ハラール食品（卸売）<small>Halal Foods — Wholesale</small></div>
+          <div>新品・中古ノートパソコン<small>New &amp; Used Laptop</small></div>
+        </div>
+      </div>
+      <div class="photo reveal"><img src="hero.jpg" alt="Madina Halal Restaurant &amp; Foods, Anjo"></div>
+    </div>
+  </div>
+</section>
+<section id="promise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Our Promise</div>
+      <h2>お約束<span class="sub">New products &amp; stress-free delivery</span></h2>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="ic">🆕</div>
+        <h3>新製品情報<span class="sub">Find New Products</span></h3>
+        <p>私たちは常にお客様のために、安くて100％品質の良い新しいハラール製品をご紹介できるよう努めています。新しい製品については、ぜひ当ウェブサイトをチェックしてください。We are always trying to introduce new, best and quality halal products for our customers.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ic">🚚</div>
+        <h3>安心の配送<span class="sub">Stress-Free Delivery</span></h3>
+        <p>日本全国への宅配を行っています。詳しくはオンラインショップをご覧ください。We deliver all over Japan — please check our online shop for details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Gallery</div>
+      <h2>写真ギャラリー<span class="sub">Photo Gallery</span></h2>
+    </div>
+    <div class="g-grid">
+      <figure class="reveal"><img src="gallery-1.jpg" alt="Madina shop photo"></figure>
+      <figure class="reveal"><img src="gallery-2.jpg" alt="Madina shop photo"></figure>
+      <figure class="reveal"><img src="gallery-3.jpg" alt="Madina shop photo"></figure>
+      <figure class="reveal"><img src="gallery-4.jpg" alt="Madina shop photo"></figure>
+    </div>
+  </div>
+</section>
+<section id="access">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Access</div>
+      <h2>アクセス<span class="sub">Our Branches</span></h2>
+      <p>営業時間は両店とも毎日 10:30〜22:00 です。Open every day 10:30am – 10:00pm.</p>
+    </div>
+    <div class="branch-grid">
+      <div class="branch reveal">
+        <h3>安城店<span class="sub">Anjo Branch</span></h3>
+        <dl>
+          <dt>住所 ADDRESS</dt>
+          <dd>〒446-0071 愛知県安城市今池町1-11-13</dd>
+          <dt>電話 TEL</dt>
+          <dd><a class="tel" href="tel:+81566989995">0566-98-9995</a></dd>
+          <dt>営業時間 HOURS</dt>
+          <dd>毎日 10:30〜22:00（Every day 10:30am – 10:00pm）</dd>
+        </dl>
+        <a class="btn btn-outline btn-sm" href="https://goo.gl/maps/12ktKGMN2BSq5t9J7"><span>Googleマップで経路を見る<span class="bsub">Get Directions</span></span></a>
+      </div>
+      <div class="branch reveal">
+        <h3>豊田店<span class="sub">Toyota Branch</span></h3>
+        <dl>
+          <dt>住所 ADDRESS</dt>
+          <dd>〒471-0036 愛知県豊田市広久手町1-1-1</dd>
+          <dt>電話 TEL</dt>
+          <dd><a class="tel" href="tel:+81565415616">0565-41-5616</a></dd>
+          <dt>営業時間 HOURS</dt>
+          <dd>毎日 10:30〜22:00（Every day 10:30am – 10:00pm）</dd>
+        </dl>
+        <a class="btn btn-outline btn-sm" href="https://goo.gl/maps/LCYDR5LDy8wDtcmu9"><span>Googleマップで経路を見る<span class="bsub">Get Directions</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <h2>お問い合わせ<span class="sub">Contact Us</span></h2>
+    <p>ご注文・団体予約・卸売のご相談は、お電話・WhatsApp・メールでお気軽にどうぞ。</p>
+    <div class="contact-btns">
+      <a class="btn btn-white" href="tel:+81566989995"><span>電話する 0566-98-9995<span class="bsub">Call — Anjo</span></span></a>
+      <a class="btn btn-green" href="https://wa.me/819065842039"><span>WhatsAppでメッセージ<span class="bsub">Message on WhatsApp</span></span></a>
+      <a class="btn btn-gold" href="mailto:info@goldfamily.jp"><span>メールを送る<span class="bsub">info@goldfamily.jp</span></span></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="#top">
+        <img src="logo.jpg" alt="Madina Halal logo">
+        <span class="bname"><strong>Gold Family Co. Ltd</strong><span>ゴールドファミリー有限会社</span></span>
+      </a>
+      <nav class="foot-nav">
+        <a href="#business">事業案内</a>
+        <a href="#about">会社概要</a>
+        <a href="#gallery">ギャラリー</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="copyright">Copyright © 2020–2026 <b>Gold Family Co. Ltd</b> — All Rights Reserved. ｜ Powered by Gold Family Co Ltd （ゴールドファミリー有限会社）</div>
+  </div>
+</footer>
+<script>
+const header=document.getElementById('header');
+addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>10)},{passive:true});
+const burger=document.getElementById('burger');
+burger.addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('nav-open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

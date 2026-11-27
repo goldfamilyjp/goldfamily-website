@@ -72,6 +72,14 @@ body.nav-open .mobile-nav{display:block}
 .btn-green:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.22),0 20px 38px rgba(11,69,48,.5)}
 .btn-gold{background:linear-gradient(180deg,#F0DA8E 0%,#D9B84A 55%,#B8912A 100%);color:#3A2C05;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,66,0,.28),0 14px 30px rgba(184,145,42,.45)}
 .btn-gold:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,66,0,.28),0 20px 38px rgba(184,145,42,.55)}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 58%);pointer-events:none}
+.hero-btns .btn{padding:23px 52px;font-size:1.28rem;min-width:330px;letter-spacing:.02em}
+.hero-btns .btn .bsub{font-size:.78rem}
+.hero-btns .btn::after{animation:btnshine 2.8s ease-in-out infinite}
+.hero-btns .btn-green{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.25),0 18px 40px rgba(11,69,48,.55),0 0 0 3px rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.hero-btns .btn-gold{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(90,66,0,.3),0 18px 40px rgba(184,145,42,.6),0 0 0 3px rgba(255,255,255,.16)}
+@keyframes btnshine{0%{left:-70%}45%{left:135%}100%{left:135%}}
 .btn-outline{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:0 8px 20px rgba(11,69,48,.12)}
 .btn-outline:hover{background:var(--green);color:#fff}
 .btn-sm{padding:13px 28px;font-size:.95rem}
@@ -179,7 +187,7 @@ footer .brand .bname span{color:#8FAE97}
   .trust-in{grid-template-columns:repeat(2,1fr);gap:22px}
   .g-grid{grid-template-columns:repeat(2,1fr)}
   section{padding:64px 0}
-  .hero-btns .btn{width:100%;max-width:420px}
+  .hero-btns .btn{width:100%;max-width:420px;min-width:0;padding:20px 30px}
   .card .photo{height:230px}
 }
 </style>

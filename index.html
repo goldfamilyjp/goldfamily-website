@@ -16,15 +16,20 @@
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#0B4530; --green-2:#10603F; --green-deep:#062A1D;
   --gold:#C9A227; --gold-2:#E7CE7C; --cream:#FAF7EF; --paper:#FFFFFF;
   --ink:#182420; --muted:#5C6B62; --line:#E5E0D2;
-  --shadow:0 18px 40px rgba(6,42,29,.16);
-  --radius:20px;
+  --shadow:0 24px 50px rgba(6,42,29,.16);
+  --shadow-soft:0 10px 30px rgba(6,42,29,.09);
+  --radius:24px;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
 }
+::selection{background:var(--gold-2);color:var(--green-deep)}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:"Noto Sans JP","Manrope",sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -33,9 +38,11 @@ a{text-decoration:none;color:inherit}
 .en{font-family:"Manrope","Noto Sans JP",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 section{padding:88px 0}
-.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
-.sec-head .kicker{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-family:"Manrope",sans-serif}
-.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:900;color:var(--green-deep);margin-top:10px;line-height:1.35}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 56px}
+.sec-head .kicker{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-family:"Manrope",sans-serif;display:flex;align-items:center;justify-content:center;gap:16px}
+.sec-head .kicker::before,.sec-head .kicker::after{content:"";width:44px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold));display:inline-block}
+.sec-head .kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.8rem,3.8vw,2.6rem);font-weight:800;color:var(--green-deep);margin-top:14px;line-height:1.35;letter-spacing:.04em}
 .sec-head h2 .sub{display:inline;margin-left:16px;font-family:"Manrope",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;vertical-align:middle}
 .sec-head p{color:var(--muted);margin-top:14px;font-size:.98rem}
 
@@ -47,7 +54,7 @@ header.scrolled{box-shadow:0 8px 30px rgba(6,42,29,.12)}
 .brand .bname{white-space:nowrap}
 .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .brand .bname{line-height:1.25}
-.brand .bname strong{font-family:"Manrope",sans-serif;font-weight:800;font-size:1.02rem;color:var(--green-deep);letter-spacing:.04em;display:inline}
+.brand .bname strong{font-family:var(--serif);font-weight:800;font-size:1.08rem;color:var(--green-deep);letter-spacing:.04em;display:inline}
 .brand .bname span{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-left:8px}
 nav.main{display:flex;gap:24px}
 nav.main a{white-space:nowrap}
@@ -74,7 +81,9 @@ body.nav-open .mobile-nav{display:block}
 .btn-gold:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,66,0,.28),0 20px 38px rgba(184,145,42,.55)}
 .btn span{position:relative;z-index:1}
 .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.10) 46%,rgba(255,255,255,0) 58%);pointer-events:none}
-.hero-btns .btn{padding:23px 52px;font-size:1.28rem;min-width:330px;letter-spacing:.02em}
+.hero-btns .btn{padding:25px 56px;font-size:1.32rem;min-width:340px;letter-spacing:.03em;border-radius:999px}
+.hero-btns{animation:heroUp 1s ease .15s both}
+@keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero-btns .btn .bsub{font-size:.78rem}
 .hero-btns .btn::after{animation:btnshine 2.8s ease-in-out infinite}
 .hero-btns .btn-green{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.25),0 18px 40px rgba(11,69,48,.55),0 0 0 3px rgba(255,255,255,.14);text-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -85,33 +94,42 @@ body.nav-open .mobile-nav{display:block}
 .btn-sm{padding:13px 28px;font-size:.95rem}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:150px 22px 90px;background:url("hero.jpg") center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,20,.78) 0%,rgba(4,30,20,.62) 45%,rgba(4,30,20,.86) 100%)}
-.hero-in{position:relative;max-width:880px}
-.hero .eyebrow{display:inline-block;border:1.5px solid var(--gold-2);color:var(--gold-2);border-radius:999px;padding:7px 20px;font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:.3em;font-size:.74rem;text-transform:uppercase;background:rgba(6,42,29,.35)}
-.hero h1{font-family:"Manrope",sans-serif;font-size:clamp(2.5rem,7vw,4.6rem);font-weight:800;letter-spacing:.02em;line-height:1.12;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.hero .jp-name{font-size:clamp(1.25rem,3.4vw,2rem);font-weight:900;color:var(--gold-2);letter-spacing:.14em;margin-top:10px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:150px 22px 110px;background:url("hero.jpg") center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,20,.8) 0%,rgba(4,30,20,.6) 42%,rgba(4,30,20,.88) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 34%,rgba(231,206,124,.22),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:900px;animation:heroUp 1s ease both}
+.hero .eyebrow{display:inline-block;border:1.5px solid var(--gold-2);color:var(--gold-2);border-radius:999px;padding:8px 22px;font-family:"Manrope",sans-serif;font-weight:800;letter-spacing:.3em;font-size:.74rem;text-transform:uppercase;background:rgba(6,42,29,.4);backdrop-filter:blur(4px)}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,7.4vw,4.9rem);font-weight:800;letter-spacing:.03em;line-height:1.14;margin-top:28px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.hero h1::after{content:"";display:block;width:120px;height:3px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);border-radius:2px}
+.hero .jp-name{font-family:var(--serif);font-size:clamp(1.3rem,3.4vw,2.05rem);font-weight:700;color:var(--gold-2);letter-spacing:.16em;margin-top:18px}
 .hero .tagline{margin:22px auto 0;max-width:640px;font-size:clamp(.95rem,2vw,1.08rem);color:#EDF3EE}
 .hero .tagline .en-line{display:inline;margin-left:10px;font-family:"Manrope",sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#C9D8CE}
 .hero-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
 .hero .scroll-hint{margin-top:54px;font-size:.72rem;letter-spacing:.3em;color:#B9CDBD;font-family:"Manrope",sans-serif;text-transform:uppercase}
+.hero .tagline{text-wrap:balance}
+.sec-head p{text-wrap:balance}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
 
 /* ---------- trust strip ---------- */
-.trust{background:var(--green-deep);color:#fff}
-.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:34px 22px;max-width:1180px;margin:0 auto;text-align:center}
-.trust .t b{display:block;font-family:"Manrope",sans-serif;font-size:1.55rem;font-weight:800;color:var(--gold-2)}
-.trust .t span{font-size:.82rem;color:#C9D8CE;font-weight:700;letter-spacing:.06em}
+.trust{background:transparent;padding:0 22px}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 26px;max-width:1120px;margin:-56px auto 0;position:relative;z-index:5;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.trust .t b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:800;color:var(--green)}
+.trust .t span{font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
 
 /* ---------- business cards ---------- */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.card{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s}
-.card:hover{transform:translateY(-6px)}
-.card .photo{height:280px;overflow:hidden}
+.card{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card .photo{height:300px;overflow:hidden}
 .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .photo img{transform:scale(1.05)}
 .card .body{padding:32px 32px 36px;display:flex;flex-direction:column;gap:12px;flex:1}
-.card .tag{align-self:flex-start;background:#F3EAD2;color:#7A5F10;font-weight:800;font-size:.72rem;letter-spacing:.18em;border-radius:999px;padding:5px 14px;font-family:"Manrope",sans-serif;text-transform:uppercase}
-.card h3{font-size:1.45rem;font-weight:900;color:var(--green-deep);line-height:1.4}
+.card .tag{align-self:flex-start;background:linear-gradient(180deg,#F0DA8E,#D9B84A);color:#3A2C05;font-weight:800;font-size:.72rem;letter-spacing:.18em;border-radius:999px;padding:6px 15px;font-family:"Manrope",sans-serif;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.card h3{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--green-deep);line-height:1.4;letter-spacing:.03em}
 .card h3 .sub{display:inline;margin-left:10px;font-family:"Manrope",sans-serif;font-size:.74rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .card p{color:var(--muted);font-size:.95rem;flex:1}
 .card ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap}
@@ -121,7 +139,7 @@ body.nav-open .mobile-nav{display:block}
 /* ---------- about ---------- */
 .about{background:#fff;border-block:1px solid var(--line)}
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
-.about h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;color:var(--green-deep);line-height:1.4}
+.about h2{font-family:var(--serif);font-size:clamp(1.65rem,3.4vw,2.35rem);font-weight:800;color:var(--green-deep);line-height:1.4;letter-spacing:.03em}
 .about h2 .sub{display:inline;margin-left:14px;font-family:"Manrope",sans-serif;font-size:.88rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;vertical-align:middle}
 .about p{color:var(--muted);margin-top:18px;font-size:.97rem}
 .biz-list{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
@@ -134,31 +152,31 @@ body.nav-open .mobile-nav{display:block}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:0 10px 26px rgba(6,42,29,.07)}
 .feature .ic{width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#1B7A50,#0B4530);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
-.feature h3{margin-top:18px;font-size:1.2rem;font-weight:900;color:var(--green-deep)}
+.feature h3{margin-top:18px;font-family:var(--serif);font-size:1.25rem;font-weight:800;color:var(--green-deep);letter-spacing:.03em}
 .feature h3 .sub{font-family:"Manrope",sans-serif;font-size:.72rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-left:8px}
 .feature p{color:var(--muted);margin-top:10px;font-size:.94rem}
 
 /* ---------- gallery ---------- */
 .gallery{background:#fff;border-block:1px solid var(--line)}
 .g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.g-grid figure{border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(6,42,29,.12);aspect-ratio:4/3}
+.g-grid figure{border-radius:20px;overflow:hidden;box-shadow:0 12px 28px rgba(6,42,29,.13);aspect-ratio:4/3}
 .g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .g-grid figure:hover img{transform:scale(1.07)}
 
 /* ---------- access ---------- */
 .branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.branch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)}
-.branch h3{font-size:1.35rem;font-weight:900;color:var(--green-deep)}
+.branch{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow-soft)}
+.branch h3{font-family:var(--serif);font-size:1.4rem;font-weight:800;color:var(--green-deep);letter-spacing:.03em}
 .branch h3 .sub{font-family:"Manrope",sans-serif;font-size:.78rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-left:10px}
 .branch dl{margin-top:18px;display:grid;gap:12px;font-size:.96rem}
 .branch dt{font-weight:900;color:var(--green);font-size:.78rem;letter-spacing:.14em}
 .branch dd{margin-top:-8px;color:var(--ink)}
-.branch dd a.tel{font-family:"Manrope",sans-serif;font-weight:800;font-size:1.25rem;color:var(--green-deep);letter-spacing:.04em}
+.branch dd a.tel{font-family:var(--serif);font-weight:800;font-size:1.45rem;color:var(--green-deep);letter-spacing:.05em}
 .branch .btn{margin-top:22px;width:100%}
 
 /* ---------- contact band ---------- */
-.contact{background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);color:#fff;text-align:center}
-.contact h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900}
+.contact{background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(231,206,124,.16),transparent 70%),linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%);color:#fff;text-align:center}
+.contact h2{font-family:var(--serif);font-size:clamp(1.65rem,3.6vw,2.35rem);font-weight:800;letter-spacing:.03em}
 .contact h2 .sub{display:inline;margin-left:14px;font-family:"Manrope",sans-serif;font-size:.88rem;letter-spacing:.22em;color:var(--gold-2);text-transform:uppercase;vertical-align:middle}
 .contact p{color:#C9D8CE;margin-top:14px}
 .contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
